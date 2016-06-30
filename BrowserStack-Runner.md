@@ -2,7 +2,7 @@
 
 ## Installation
 
-To install `browserstack-runner` as a command-line tool globally available
+To install `browserstack-runner` as a command-line tool
 
     npm install -g browserstack-runner
 
@@ -94,11 +94,9 @@ In case you need to supply proxy configuration to BrowserStack Local, you may se
 
 ### Tests run but session doesn't end
 
-**Mocha**
-Ensure that the `mocha.run();` is within `window.onload = function () { ... }`. This ensures that our patch files are executed before the Mocha tests are run in the browser.
+**Mocha** - Ensure that the `mocha.run();` is within `window.onload = function () { ... }`. This ensures that our patch files are executed before the Mocha tests are run in the browser.
 
-**Jasmine**
-For Jasmine v1, ensure that the `jasmine.getEnv().execute();` call exists within `window.onload = function () { ... }` so that our patch files are executed before tests run.
+**Jasmine** - For Jasmine v1, ensure that the `jasmine.getEnv().execute();` call exists within `window.onload = function () { ... }` so that our patch files are executed before tests run.
 
 ### EACCES Error For BrowserStackLocal
 If you're getting an error `EACCES open ... BrowserStackLocal`, configure `npm` to install modules using something other than the default `nobody` user:
