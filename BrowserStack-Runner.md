@@ -94,9 +94,24 @@ In case you need to supply proxy configuration to BrowserStack Local, you may se
 
 ### Tests run but session doesn't end
 
+**Mocha**
+Ensure that the `mocha.run();` is within `window.onload = function () { ... }`. This ensures that our patch files are executed before the Mocha tests are run in the browser.
+
+**Jasmine**
+For Jasmine v1, ensure that the `jasmine.getEnv().execute();` call exists within `window.onload = function () { ... }` so that our patch files are executed before tests run.
+
 ### EACCES Error For BrowserStackLocal
+If you're getting an error `EACCES open ... BrowserStackLocal`, configure `npm` to install modules using something other than the default `nobody` user:
+
+    npm -g config set user [user]
+
+Another case could be that the `BrowserStackLocal` binary has been partially downloaded. Try deleting `node_modules/browserstack-runner/lib/BrowserStackLocal` or `node_modules/browserstack-runner/lib/BrowserStackLocal.exe` in that case.
 
 ### Debugging Steps
+
+To run BrowserStack Local in debug mode
+
+    LOG_LEVEL=trace browserstack-runner --verbose
 
 
 ## Development
